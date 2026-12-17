@@ -55,12 +55,12 @@
       var e = r.emp;
       return '<tr><td>' + window.empCell(e, L(DB.depts[e.dept])) + '</td>' +
         '<td class="num">' + window.num(r.basic) + '</td>' +
-        '<td class="num hide-sm">' + window.num(r.allow) + '</td>' +
+
         '<td class="num hide-sm">' + (r.ot ? window.num(r.ot) : '—') + '</td>' +
         '<td class="num">' + window.num(r.gross) + '</td>' +
         '<td class="num hide-sm">' + window.num(r.ee) + '</td>' +
         '<td class="num">' + window.num(r.tax) + '</td>' +
-        '<td class="num hide-sm">' + (r.ded ? '−' + window.num(r.ded) : '—') + '</td>' +
+
         '<td class="num t-strong">' + window.num(r.net) + '</td>' +
         '<td class="ta-end"><button class="btn btn-sm" data-act="payslip" data-emp="' + e.id + '" data-month="' + mk + '">' + icon('doc') + '</button></td></tr>';
     }).join('');
@@ -87,8 +87,8 @@
           '<div class="ch-sub">' + data.rows.length + ' ' + L({ ar: 'موظف', en: 'employees' }) + ' · ' + L({ ar: 'القواعد من شاشة الإعدادات', en: 'rules from the Settings screen' }) + '</div></div>' +
           '<div class="ch-actions">' + (run ? window.badge('ok', L({ ar: 'مُشغَّل', en: 'Run' })) : window.badge('warn', L({ ar: 'معاينة', en: 'Preview' }))) +
           '<button class="btn btn-sm" data-act="export" data-what="payroll">' + icon('download') + 'CSV</button></div></div>' +
-          '<div class="tbl-wrap only-desk"><table class="tbl"><thead><tr><th>' + L({ ar: 'الموظف', en: 'Employee' }) + '</th><th>' + L({ ar: 'الأساسي', en: 'Basic' }) + '</th><th class="hide-sm">' + L({ ar: 'بدلات', en: 'Allow.' }) + '</th><th class="hide-sm">' + L({ ar: 'إضافي', en: 'OT' }) + '</th><th>' + L({ ar: 'الإجمالي', en: 'Gross' }) + '</th><th class="hide-sm">' + L({ ar: 'تأمينات', en: 'Insurance' }) + '</th><th>' + L({ ar: 'ضريبة', en: 'Tax' }) + '</th><th class="hide-sm">' + L({ ar: 'خصم', en: 'Deduct' }) + '</th><th>' + L({ ar: 'الصافي', en: 'Net' }) + '</th><th></th></tr></thead><tbody>' + rows + '</tbody>' +
-          '<tfoot><tr style="background:#F8F9FB"><td class="t-strong">' + L({ ar: 'الإجمالي', en: 'Total' }) + '</td><td class="num t-strong">' + window.num(Math.round(t.basic)) + '</td><td class="num t-strong hide-sm">' + window.num(Math.round(t.allow)) + '</td><td class="num t-strong hide-sm">' + window.num(Math.round(t.ot)) + '</td><td class="num t-strong">' + window.num(Math.round(t.gross)) + '</td><td class="num t-strong hide-sm">' + window.num(Math.round(t.ee)) + '</td><td class="num t-strong">' + window.num(Math.round(t.tax)) + '</td><td class="num t-strong hide-sm">' + window.num(Math.round(t.ded)) + '</td><td class="num t-strong">' + window.num(Math.round(t.net)) + '</td><td></td></tr></tfoot></table></div>' +
+          '<div class="tbl-wrap only-desk"><table class="tbl"><thead><tr><th>' + L({ ar: 'الموظف', en: 'Employee' }) + '</th><th>' + L({ ar: 'الأساسي', en: 'Basic' }) + '</th><th class="hide-sm">' + L({ ar: 'إضافي', en: 'OT' }) + '</th><th>' + L({ ar: 'الإجمالي', en: 'Gross' }) + '</th><th class="hide-sm">' + L({ ar: 'تأمينات', en: 'Insurance' }) + '</th><th>' + L({ ar: 'ضريبة', en: 'Tax' }) + '</th><th>' + L({ ar: 'الصافي', en: 'Net' }) + '</th><th></th></tr></thead><tbody>' + rows + '</tbody>' +
+          '<tfoot><tr style="background:#F8F9FB"><td class="t-strong">' + L({ ar: 'الإجمالي', en: 'Total' }) + '</td><td class="num t-strong">' + window.num(Math.round(t.basic)) + '</td><td class="num t-strong hide-sm">' + window.num(Math.round(t.ot)) + '</td><td class="num t-strong">' + window.num(Math.round(t.gross)) + '</td><td class="num t-strong hide-sm">' + window.num(Math.round(t.ee)) + '</td><td class="num t-strong">' + window.num(Math.round(t.tax)) + '</td><td class="num t-strong">' + window.num(Math.round(t.net)) + '</td><td></td></tr></tfoot></table></div>' +
           '<div class="emp-cards">' + data.rows.map(function (r) {
             return '<div class="emp-card" style="cursor:default"><div class="avatar sm">' + window.initials(r.emp) + '</div>' +
               '<div style="flex:1;min-width:0"><div class="ec-name">' + L(r.emp.name) + '</div>' +
